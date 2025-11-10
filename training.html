@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behavior Training - Yaya's Woolfies</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ec4899;
+            --light-pink: #fdf2f8;
+            --dark-pink: #db2777;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fff 100%);
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--dark-pink) 100%);
+            padding: 120px 0 80px;
+            color: white;
+        }
+        
+        .training-card {
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .training-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.3);
+        }
+        
+        .btn-pink {
+            background: var(--primary-pink);
+            border-color: var(--primary-pink);
+            color: white;
+        }
+        
+        .btn-pink:hover {
+            background: var(--dark-pink);
+            transform: translateY(-2px);
+        }
+        
+        .price-tag {
+            background: var(--primary-pink);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: var(--primary-pink);
+        }
+        
+        .method-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(236, 72, 153, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-pink" href="index.html">
+                <i class="fas fa-paw me-2"></i>Yaya's Woolfies
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="training.html">Training</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-3 fw-bold mb-4">Professional Dog Training</h1>
+                    <p class="lead mb-4">Transform your dog's behavior with our expert training programs. Positive reinforcement methods that really work.</p>
+                    <a href="#programs" class="btn btn-light btn-lg">View Programs</a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/40447fc6-21fa-4333-a072-73fc26acd317.jpg" alt="Dog Training" class="img-fluid" style="max-height: 400px; border-radius: 20px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Programs -->
+    <section id="programs" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Training Programs</h2>
+            <div class="row">
+                <!-- Basic Obedience -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="training-card card h-100">
+                        <div class="position-relative">
+                            <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/73ae3580-854c-4e98-99bb-b9fe3ae838d7.jpg" class="card-img-top" alt="Basic Obedience" style="height: 200px; object-fit: cover;">
+                            <div class="price-tag">$299</div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Basic Obedience</h5>
+                            <p class="text-muted">6-week foundation course</p>
+                            <ul class="list-unstyled text-start">
+                                <li><i class="fas fa-check text-pink me-2"></i>Sit, Stay, Come commands</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Leash walking</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>House manners</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Socialization skills</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>6 group sessions</li>
+                            </ul>
+                            <button class="btn btn-pink w-100">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Training -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="training-card card h-100">
+                        <div class="position-relative">
+                            <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/6e51ec8f-000b-42de-972e-ed058b1539a8.jpg" class="card-img-top" alt="Advanced Training" style="height: 200px; object-fit: cover;">
+                            <div class="price-tag">$499</div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Advanced Training</h5>
+                            <p class="text-muted">8-week skill building</p>
+                            <ul class="list-unstyled text-start">
+                                <li><i class="fas fa-check text-pink me-2"></i>Off-leash control</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Distance commands</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Advanced tricks</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Behavior refinement</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>8 private sessions</li>
+                            </ul>
+                            <button class="btn btn-pink w-100">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Behavior Modification -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="training-card card h-100">
+                        <div class="position-relative">
+                            <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/aa5d130e-ce64-49b1-9216-1f3df82bbecb.jpg" class="card-img-top" alt="Behavior Modification" style="height: 200px; object-fit: cover;">
+                            <div class="price-tag">$699</div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Behavior Modification</h5>
+                            <p class="text-muted">Customized solutions</p>
+                            <ul class="list-unstyled text-start">
+                                <li><i class="fas fa-check text-pink me-2"></i>Aggression management</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Anxiety reduction</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Separation anxiety</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Fear desensitization</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>12-week program</li>
+                            </ul>
+                            <button class="btn btn-pink w-100">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Methods -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Training Philosophy</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="method-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h5>Positive Reinforcement</h5>
+                        <p>We use reward-based training that builds trust and strengthens your bond with your dog.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="method-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h5>Science-Based Methods</h5>
+                        <p>Our techniques are backed by animal behavior science and proven results.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="method-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5>Family Involvement</h5>
+                        <p>We train the whole family to ensure consistency and long-term success.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Training Success Stories</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex align-items-start">
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/61b9808f-c7f8-465a-9f6b-f1934308ad92.jpg" alt="Success Story" class="rounded-circle me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                        <div>
+                            <h5>Max's Transformation</h5>
+                            <p>"Max went from pulling on the leash to perfect heel position in just 4 weeks. The trainers were amazing!"</p>
+                            <small class="text-muted">- Sarah Johnson</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex align-items-start">
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/c308f1b4-c11e-4b5e-8f63-56fe6dd6f4fd.jpg" alt="Success Story" class="rounded-circle me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                        <div>
+                            <h5>Bella's Confidence</h5>
+                            <p>"Bella was so shy and fearful. Now she's confident and loves meeting new people. Thank you!"</p>
+                            <small class="text-muted">- Michael Chen</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-paw me-2"></i>Yaya's Woolfies</h5>
+                    <p>Your trusted partner in pet care since 2024</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-twitter fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Enrollment button functionality
+        document.querySelectorAll('.btn-pink').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const programName = this.closest('.card-body').querySelector('.card-title').textContent;
+                alert(`Thank you for your interest in ${programName}! We'll contact you to schedule your first session.`);
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

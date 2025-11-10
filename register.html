@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Yaya's Woolfies</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ec4899;
+            --light-pink: #fdf2f8;
+            --dark-pink: #db2777;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .register-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.1);
+            overflow: hidden;
+        }
+        
+        .register-left {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--dark-pink) 100%);
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .register-right {
+            padding: 3rem;
+        }
+        
+        .btn-pink {
+            background: var(--primary-pink);
+            border-color: var(--primary-pink);
+            color: white;
+        }
+        
+        .btn-pink:hover {
+            background: var(--dark-pink);
+            transform: translateY(-2px);
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e5e7eb;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 0 0.2rem rgba(236, 72, 153, 0.25);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        .progress {
+            height: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .password-strength {
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="register-container">
+                    <div class="row g-0">
+                        <!-- Left Side - Branding -->
+                        <div class="col-lg-6 register-left">
+                            <div class="text-center">
+                                <h1 class="display-4 fw-bold mb-4">
+                                    <i class="fas fa-paw me-2"></i>Yaya's Woolfies
+                                </h1>
+                                <p class="lead mb-4">Join our pet care community today</p>
+                                <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/9c69cb22-ba7f-4da0-a60c-7d9ae5bc700c.jpg" alt="Happy Pet Family" class="img-fluid rounded-3" style="max-height: 300px;">
+                                <div class="mt-4">
+                                    <h5>Already have an account?</h5>
+                                    <p>Sign in to access your pet care dashboard</p>
+                                    <a href="login.html" class="btn btn-outline-light btn-lg">Sign In</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Side - Registration Form -->
+                        <div class="col-lg-6 register-right">
+                            <div class="text-center mb-4">
+                                <h2 class="fw-bold text-pink">Create Account</h2>
+                                <p class="text-muted">Join thousands of pet lovers</p>
+                            </div>
+                            
+                            <form id="registerForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">First Name</label>
+                                        <input type="text" class="form-control" placeholder="John" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" placeholder="Doe" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fas fa-envelope text-pink"></i>
+                                        </span>
+                                        <input type="email" class="form-control border-start-0" placeholder="your@email.com" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fas fa-phone text-pink"></i>
+                                        </span>
+                                        <input type="tel" class="form-control border-start-0" placeholder="+1 (555) 123-4567">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <div class="position-relative">
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0">
+                                                <i class="fas fa-lock text-pink"></i>
+                                            </span>
+                                            <input type="password" id="regPassword" class="form-control border-start-0" placeholder="Create a password" required oninput="checkPasswordStrength(this.value)">
+                                        </div>
+                                        <button type="button" class="password-toggle" onclick="toggleRegPassword()">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="progress mt-2 d-none" id="passwordStrengthBar">
+                                        <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="password-strength text-muted" id="passwordStrengthText">
+                                        Password strength: None
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Confirm Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fas fa-lock text-pink"></i>
+                                        </span>
+                                        <input type="password" id="confirmPassword" class="form-control border-start-0" placeholder="Confirm your password" required>
+                                    </div>
+                                    <div class="text-danger small mt-1 d-none" id="passwordMatchError">
+                                        Passwords do not match
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Pet Owner Type</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select your pet situation</option>
+                                        <option value="dog">Dog Owner</option>
+                                        <option value="cat">Cat Owner</option>
+                                        <option value="both">Dog and Cat Owner</option>
+                                        <option value="other">Other Pets</option>
+                                        <option value="future">Future Pet Owner</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-check mb-3">
+                                    <input type="checkbox" class="form-check-input" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the <a href="privacy.html" class="text-pink">Terms of Service</a> and <a href="privacy.html" class="text-pink">Privacy Policy</a>
+                                    </label>
+                                </div>
+                                
+                                <div class="form-check mb-3">
+                                    <input type="checkbox" class="form-check-input" id="newsletter" checked>
+                                    <label class="form-check-label" for="newsletter">
+                                        Send me pet care tips and special offers
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-pink btn-lg w-100 mb-3">
+                                    <i class="fas fa-user-plus me-2"></i>Create Account
+                                </button>
+                                
+                                <div class="text-center mt-4">
+                                    <p class="text-muted">Already have an account? 
+                                        <a href="login.html" class="text-pink fw-bold text-decoration-none">Sign in here</a>
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Password visibility toggle
+        function toggleRegPassword() {
+            const passwordInput = document.getElementById('regPassword');
+            const toggleIcon = document.querySelector('.password-toggle i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.className = 'fas fa-eye';
+            }
+        }
+        
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            const strengthBar = document.getElementById('passwordStrengthBar');
+            const strengthText = document.getElementById('passwordStrengthText');
+            let strength = 0;
+            let tips = '';
+            
+            strengthBar.classList.remove('d-none');
+            
+            // Check password length
+            if (password.length >= 8) {
+                strength += 25;
+            } else {
+                tips += 'Make the password at least 8 characters. ';
+            }
+            
+            // Check for mixed case
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) {
+                strength += 25;
+            } else {
+                tips += 'Use both lowercase and uppercase letters. ';
+            }
+            
+            // Check for numbers
+            if (password.match(/\d/)) {
+                strength += 25;
+            } else {
+                tips += 'Include at least one number. ';
+            }
+            
+            // Check for special characters
+            if (password.match(/[^a-zA-Z\d]/)) {
+                strength += 25;
+            } else {
+                tips += 'Include at least one special character. ';
+            }
+            
+            // Update progress bar
+            const progressBar = strengthBar.querySelector('.progress-bar');
+            progressBar.style.width = strength + '%';
+            
+            // Update text and color
+            if (strength < 50) {
+                progressBar.className = 'progress-bar bg-danger';
+                strengthText.innerHTML = 'Password strength: Weak';
+                strengthText.className = 'password-strength text-danger';
+            } else if (strength < 75) {
+                progressBar.className = 'progress-bar bg-warning';
+                strengthText.innerHTML = 'Password strength: Fair';
+                strengthText.className = 'password-strength text-warning';
+            } else {
+                progressBar.className = 'progress-bar bg-success';
+                strengthText.innerHTML = 'Password strength: Strong';
+                strengthText.className = 'password-strength text-success';
+            }
+        }
+        
+        // Password confirmation check
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = this.value;
+            const errorDiv = document.getElementById('passwordMatchError');
+            
+            if (confirmPassword && password !== confirmPassword) {
+                errorDiv.classList.remove('d-none');
+            } else {
+                errorDiv.classList.add('d-none');
+            }
+        });
+        
+        // Registration form submission
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                showAlert('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (!terms) {
+                showAlert('Please accept the terms and conditions', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert('Password must be at least 6 characters long', 'error');
+                return;
+            }
+            
+            // Simulate registration process
+            simulateRegistration();
+        });
+        
+        // Simulate registration process
+        function simulateRegistration() {
+            const submitBtn = document.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating Account...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                showAlert('Account created successfully! Redirecting to login...', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }, 3000);
+        }
+        
+        // Alert function
+        function showAlert(message, type) {
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+            
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show mt-3`;
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.querySelector('.register-right').insertBefore(alertDiv, document.querySelector('.register-right').firstChild);
+        }
+    </script>
+</body>
+</html>

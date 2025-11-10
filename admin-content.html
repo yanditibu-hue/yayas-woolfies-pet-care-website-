@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Management - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            min-height: 100vh;
+            position: fixed;
+            width: 250px;
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+        
+        .admin-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .content-tab {
+            border-bottom: 2px solid transparent;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        
+        .content-tab.active {
+            border-bottom-color: #007bff;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="p-4">
+            <h4><i class="fas fa-paw me-2"></i>Admin Panel</h4>
+            <nav class="nav-sidebar mt-4">
+                <a class="nav-link" href="admin-dashboard.html"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a>
+                <a class="nav-link" href="admin-users.html"><i class="fas fa-users me-2"></i>User Management</a>
+                <a class="nav-link" href="admin-products.html"><i class="fas fa-box me-2"></i>Product Management</a>
+                <a class="nav-link" href="admin-appointments.html"><i class="fas fa-calendar me-2"></i>Appointments</a>
+                <a class="nav-link active" href="#"><i class="fas fa-edit me-2"></i>Content Management</a>
+                <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt me-2"></i>Back to Site</a>
+            </nav>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>Content Management</h3>
+            <button class="btn btn-success"><i class="fas fa-save me-2"></i>Save All Changes</button>
+        </div>
+        
+        <div class="admin-card">
+            <div class="d-flex border-bottom mb-3">
+                <div class="content-tab active" onclick="showTab('home')">Home Page</div>
+                <div class="content-tab" onclick="showTab('about')">About Page</div>
+                <div class="content-tab" onclick="showTab('services')">Services</div>
+                <div class="content-tab" onclick="showTab('blog')">Blog Posts</div>
+            </div>
+            
+            <!-- Home Page Content -->
+            <div id="home-tab" class="tab-content">
+                <h5>Home Page Content</h5>
+                <div class="mb-3">
+                    <label class="form-label">Hero Section Title</label>
+                    <input type="text" class="form-control" value="Welcome to Yaya's Woolfies">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Hero Section Description</label>
+                    <textarea class="form-control" rows="3">Premium pet care services for your furry family members. We provide the best grooming, adoption, and products for your beloved pets.</textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Featured Services</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" checked>
+                        <label class="form-check-label">Show Grooming Services</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" checked>
+                        <label class="form-check-label">Show Adoption Program</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" checked>
+                        <label class="form-check-label">Show Product Shop</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- About Page Content -->
+            <div id="about-tab" class="tab-content" style="display: none;">
+                <h5>About Page Content</h5>
+                <div class="mb-3">
+                    <label class="form-label">Company Story</label>
+                    <textarea class="form-control" rows="5">Founded in 2024, Yaya's Woolfies began as a small passion project and has grown into Morbi's premier pet care destination. Our journey started with a simple belief: every pet deserves the best care possible.</textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mission Statement</label>
+                    <textarea class="form-control" rows="3">To provide exceptional pet care services that enhance the lives of pets and their owners through quality products, professional services, and compassionate care.</textarea>
+                </div>
+            </div>
+            
+            <!-- Services Content -->
+            <div id="services-tab" class="tab-content" style="display: none;">
+                <h5>Services Management</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Status</th>
+                                <th>Price</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dog Grooming</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>$45 - $120</td>
+                                <td>Professional grooming services</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Veterinary Care</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>$50+</td>
+                                <td>Comprehensive health services</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Blog Content -->
+            <div id="blog-tab" class="tab-content" style="display: none;">
+                <h5>Blog Management</h5>
+                <div class="d-flex justify-content-between mb-3">
+                    <h6>Recent Blog Posts</h6>
+                    <button class="btn btn-primary btn-sm"><i class="fas fa-plus me-1"></i>New Post</button>
+                </div>
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <h6>5 Tips for Dog Grooming at Home</h6>
+                            <span class="badge bg-success">Published</span>
+                        </div>
+                        <small class="text-muted">Published on March 15, 2024</small>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <h6>Understanding Your Pet's Nutritional Needs</h6>
+                            <span class="badge bg-warning">Draft</span>
+                        </div>
+                        <small class="text-muted">Last edited: March 20, 2024</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.content-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').style.display = 'block';
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

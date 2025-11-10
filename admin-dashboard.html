@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Yaya's Woolfies</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ec4899;
+            --dark-pink: #db2777;
+        }
+        
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            min-height: 100vh;
+            position: fixed;
+            width: 250px;
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+        
+        .admin-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-pink);
+        }
+        
+        .nav-sidebar .nav-link {
+            color: white;
+            padding: 1rem;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-sidebar .nav-link.active {
+            background: rgba(255,255,255,0.1);
+            border-left-color: var(--primary-pink);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="p-4">
+            <h4><i class="fas fa-paw me-2"></i>Admin Panel</h4>
+            <nav class="nav-sidebar mt-4">
+                <a class="nav-link active" href="#"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a>
+                <a class="nav-link" href="admin-users.html"><i class="fas fa-users me-2"></i>User Management</a>
+                <a class="nav-link" href="admin-products.html"><i class="fas fa-box me-2"></i>Product Management</a>
+                <a class="nav-link" href="admin-appointments.html"><i class="fas fa-calendar me-2"></i>Appointments</a>
+                <a class="nav-link" href="admin-content.html"><i class="fas fa-edit me-2"></i>Content Management</a>
+                <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt me-2"></i>Back to Site</a>
+            </nav>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>Admin Dashboard</h3>
+            <div class="text-muted">Welcome, Admin</div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="row">
+            <div class="col-md-3">
+                <div class="admin-card text-center">
+                    <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                    <div class="stat-number">1,247</div>
+                    <div>Total Users</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="admin-card text-center">
+                    <i class="fas fa-shopping-cart fa-2x text-success mb-2"></i>
+                    <div class="stat-number">356</div>
+                    <div>Today's Orders</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="admin-card text-center">
+                    <i class="fas fa-calendar-check fa-2x text-warning mb-2"></i>
+                    <div class="stat-number">89</div>
+                    <div>Pending Appointments</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="admin-card text-center">
+                    <i class="fas fa-chart-line fa-2x text-info mb-2"></i>
+                    <div class="stat-number">$12,847</div>
+                    <div>Monthly Revenue</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="admin-card">
+                    <h5>Recent Orders</h5>
+                    <div class="list-group">
+                        <div class="list-group-item">Order #12345 - Premium Dog Food - $24.99</div>
+                        <div class="list-group-item">Order #12346 - Grooming Kit - $29.99</div>
+                        <div class="list-group-item">Order #12347 - Comfort Bed - $39.99</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="admin-card">
+                    <h5>System Status</h5>
+                    <div class="mb-2">
+                        <span>Website Uptime: </span>
+                        <span class="badge bg-success">100%</span>
+                    </div>
+                    <div class="mb-2">
+                        <span>Database: </span>
+                        <span class="badge bg-success">Online</span>
+                    </div>
+                    <div class="mb-2">
+                        <span>Last Backup: </span>
+                        <span class="badge bg-info">2 hours ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

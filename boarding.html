@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Boarding - Yaya's Woolfies</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ec4899;
+            --light-pink: #fdf2f8;
+            --dark-pink: #db2777;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fff 100%);
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--dark-pink) 100%);
+            padding: 120px 0 80px;
+            color: white;
+        }
+        
+        .boarding-card {
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .boarding-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.3);
+        }
+        
+        .btn-pink {
+            background: var(--primary-pink);
+            border-color: var(--primary-pink);
+            color: white;
+        }
+        
+        .btn-pink:hover {
+            background: var(--dark-pink);
+            transform: translateY(-2px);
+        }
+        
+        .amenity-feature {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            margin: 1rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .amenity-feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(236, 72, 153, 0.2);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: var(--primary-pink);
+        }
+        
+        .suite-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-pink" href="index.html">
+                <i class="fas fa-paw me-2"></i>Yaya's Woolfies
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="boarding.html">Boarding</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-3 fw-bold mb-4">Pet Boarding Services</h1>
+                    <p class="lead mb-4">Your pet's home away from home. Comfortable, safe, and fun overnight stays with 24/7 supervision.</p>
+                    <a href="#reservation" class="btn btn-light btn-lg">Make Reservation</a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/f37843fb-4132-422b-9f86-163e62070b0d.jpg" alt="Pet Boarding" class="img-fluid" style="max-height: 400px; border-radius: 20px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Boarding Options -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Boarding Options</h2>
+            <div class="row">
+                <!-- Standard Suite -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="boarding-card card h-100">
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/4e5e0fed-a5c6-4a8f-9ed2-f2efc3170db3.jpg" class="card-img-top" alt="Standard Suite" style="height: 200px; object-fit: cover;">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Standard Suite</h5>
+                            <p class="text-muted">Comfortable and cozy</p>
+                            <h3 class="text-pink fw-bold">$50/night</h3>
+                            <ul class="list-unstyled text-start my-4">
+                                <li><i class="fas fa-check text-pink me-2"></i>Private sleeping area</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>3 daily walks</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Feeding per schedule</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Basic grooming</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Daily photo updates</li>
+                            </ul>
+                            <button class="btn btn-pink w-100">Book Standard</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deluxe Suite -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="boarding-card card h-100">
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/15f1e124-722b-44ee-8b55-f83df975a233.jpg" class="card-img-top" alt="Deluxe Suite" style="height: 200px; object-fit: cover;">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Deluxe Suite</h5>
+                            <p class="text-muted">Extra space and amenities</p>
+                            <h3 class="text-pink fw-bold">$75/night</h3>
+                            <ul class="list-unstyled text-start my-4">
+                                <li><i class="fas fa-check text-pink me-2"></i>All Standard features</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Larger private suite</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>5 daily walks</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Premium bedding</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>TV with pet programs</li>
+                            </ul>
+                            <button class="btn btn-pink w-100">Book Deluxe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Luxury Suite -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="boarding-card card h-100">
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/f37843fb-4132-422b-9f86-163e62070b0d.jpg" class="card-img-top" alt="Luxury Suite" style="height: 200px; object-fit: cover;">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Luxury Suite</h5>
+                            <p class="text-muted">Ultimate pampering experience</p>
+                            <h3 class="text-pink fw-bold">$100/night</h3>
+                            <ul class="list-unstyled text-start my-4">
+                                <li><i class="fas fa-check text-pink me-2"></i>All Deluxe features</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Webcam access</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Daily spa treatment</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Private play sessions</li>
+                                <li><i class="fas fa-check text-pink me-2"></i>Gourmet meals</li>
+                            </ul>
+                            <button class="btn btn-pink w-100">Book Luxury</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Boarding Amenities</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="amenity-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h5>Comfortable Suites</h5>
+                        <p>Climate-controlled private suites with comfortable bedding and calming music.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="amenity-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5>24/7 Supervision</h5>
+                        <p>Round-the-clock monitoring by trained staff to ensure your pet's safety.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="amenity-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h5>Custom Feeding</h5>
+                        <p>We follow your pet's exact feeding schedule and dietary requirements.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="amenity-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h5>Exercise & Play</h5>
+                        <p>Regular exercise sessions and supervised playtime with compatible pets.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="amenity-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h5>Medical Care</h5>
+                        <p>On-call veterinary services and medication administration if needed.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="amenity-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h5>Photo Updates</h5>
+                        <p>Daily photos and updates so you can see how your pet is doing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Suites -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Special Accommodations</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="suite-card">
+                        <h4>Senior Pet Suite</h4>
+                        <p>Special care for older pets with orthopedic bedding, gentle exercise, and extra monitoring.</p>
+                        <span class="badge bg-pink">+$15/night</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="suite-card">
+                        <h4>Multi-Pet Discount</h4>
+                        <p>Board multiple pets together and receive 20% off additional pets from the same family.</p>
+                        <span class="badge bg-pink">20% Off</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Form -->
+    <section id="reservation" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow">
+                        <div class="card-body p-5">
+                            <h3 class="text-center mb-4">Make a Boarding Reservation</h3>
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Pet's Name</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Breed</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Check-in Date</label>
+                                        <input type="date" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Check-out Date</label>
+                                        <input type="date" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Suite Type</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select suite type</option>
+                                        <option value="standard">Standard Suite - $50/night</option>
+                                        <option value="deluxe">Deluxe Suite - $75/night</option>
+                                        <option value="luxury">Luxury Suite - $100/night</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Special Instructions</label>
+                                    <textarea class="form-control" rows="3" placeholder="Dietary needs, medication, behavior notes..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-pink btn-lg w-100">Make Reservation</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-paw me-2"></i>Yaya's Woolfies</h5>
+                    <p>Your trusted partner in pet care since 2024</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-twitter fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Booking button functionality
+        document.querySelectorAll('.btn-pink').forEach(btn => {
+            if (btn.textContent.includes('Book')) {
+                btn.addEventListener('click', function() {
+                    const suiteType = this.closest('.card-body').querySelector('.card-title').textContent;
+                    document.querySelector('select').value = suiteType.toLowerCase().replace(' ', '-');
+                    document.getElementById('reservation').scrollIntoView({behavior: 'smooth'});
+                });
+            }
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your boarding reservation! We will confirm your booking within 2 hours.');
+            this.reset();
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

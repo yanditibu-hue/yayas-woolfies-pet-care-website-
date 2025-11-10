@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            min-height: 100vh;
+            position: fixed;
+            width: 250px;
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+        
+        .admin-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .product-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="p-4">
+            <h4><i class="fas fa-paw me-2"></i>Admin Panel</h4>
+            <nav class="nav-sidebar mt-4">
+                <a class="nav-link" href="admin-dashboard.html"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a>
+                <a class="nav-link" href="admin-users.html"><i class="fas fa-users me-2"></i>User Management</a>
+                <a class="nav-link active" href="#"><i class="fas fa-box me-2"></i>Product Management</a>
+                <a class="nav-link" href="admin-appointments.html"><i class="fas fa-calendar me-2"></i>Appointments</a>
+                <a class="nav-link" href="admin-content.html"><i class="fas fa-edit me-2"></i>Content Management</a>
+                <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt me-2"></i>Back to Site</a>
+            </nav>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>Product Management</h3>
+            <button class="btn btn-primary"><i class="fas fa-plus me-2"></i>Add New Product</button>
+        </div>
+        
+        <div class="admin-card">
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <input type="text" class="form-control" placeholder="Search products...">
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select">
+                        <option>All Categories</option>
+                        <option>Food & Treats</option>
+                        <option>Toys</option>
+                        <option>Beds & Furniture</option>
+                        <option>Accessories</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select">
+                        <option>All Status</option>
+                        <option>In Stock</option>
+                        <option>Out of Stock</option>
+                        <option>Low Stock</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-outline-secondary w-100">Filter</button>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/607392e1-9215-47bf-9b3a-0b9e68ce19e8.jpg" class="product-image" alt="Product"></td>
+                            <td>Premium Dog Food</td>
+                            <td>Food & Treats</td>
+                            <td>$24.99</td>
+                            <td>156</td>
+                            <td><span class="badge bg-success">In Stock</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary">Edit</button>
+                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/f1e4f2e1-7b9e-49ff-af5b-4e7d35be3b72.jpg" class="product-image" alt="Product"></td>
+                            <td>Interactive Toys</td>
+                            <td>Toys</td>
+                            <td>$15.99</td>
+                            <td>23</td>
+                            <td><span class="badge bg-warning">Low Stock</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary">Edit</button>
+                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/9ac60017-b6a6-46ba-980d-d54a2451f6cb.jpg" class="product-image" alt="Product"></td>
+                            <td>Comfort Bed</td>
+                            <td>Beds & Furniture</td>
+                            <td>$39.99</td>
+                            <td>0</td>
+                            <td><span class="badge bg-danger">Out of Stock</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary">Edit</button>
+                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yaya's Woolfies - Premium Pet Care</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-color: #ff6b9d;
+            --dark-pink: #e74c8a;
+            --light-pink: #ffc0cb;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Toast Notifications */
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .toast {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideInRight 0.3s ease;
+            min-width: 250px;
+        }
+
+        .toast.success { border-left: 4px solid #28a745; }
+        .toast.error { border-left: 4px solid #dc3545; }
+        .toast.warning { border-left: 4px solid #ffc107; }
+        .toast.info { border-left: 4px solid #17a2b8; }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Navigation */
+        .navbar-brand {
+            color: var(--pink-color) !important;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--pink-color) !important;
+        }
+
+        .btn-pink {
+            background-color: var(--pink-color);
+            color: var(--white);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pink:hover {
+            background-color: var(--dark-pink);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-pink {
+            background-color: transparent;
+            color: var(--pink-color);
+            border: 2px solid var(--pink-color);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-pink:hover {
+            background-color: var(--pink-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Search Overlay */
+        .search-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 9998;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-container {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .search-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            background: var(--white);
+        }
+
+        .search-results {
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .search-result-item {
+            background: var(--white);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-result-item:hover {
+            transform: translateX(10px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--pink-color), var(--dark-pink));
+            padding-top: 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+
+        .hero-buttons .btn {
+            margin-right: 10px;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 500;
+        }
+
+        /* Section Styles */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 50px;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: var(--bg-light);
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--pink-color);
+            margin-bottom: 20px;
+        }
+
+        /* Shop Section */
+        .shop-section {
+            background: var(--white);
+        }
+
+        .shop-filters {
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border-radius: 20px;
+            padding: 8px 20px;
+            border: 2px solid var(--pink-color);
+            background: var(--white);
+            color: var(--pink-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--pink-color);
+            color: var(--white);
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-badges {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1;
+        }
+
+        .product-badges .badge {
+            margin-bottom: 5px;
+            display: block;
+            width: fit-content;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-content h5 {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-content .price {
+            color: var(--pink-color);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-actions .btn {
+            flex: 1;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--bg-light);
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--pink-color);
+            margin-bottom: 5px;
+        }
+
+        .stat p {
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--white);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .contact-item i {
+            color: var(--pink-color);
+            font-size: 1.5rem;
+            width: 30px;
+        }
+
+        .contact-item h5 {
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .contact-item p {
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--pink-color), var(--dark-pink));
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: #aaa;
+        }
+
+        .footer h5 {
+            color: var(--pink-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--pink-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--pink-color);
+            padding-left: 5px;
+        }
+
+        /* Dashboard Styles */
+        .stat-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: var(--pink-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-card h6 {
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .stat-card span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .activity-section {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .activity-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            background: var(--white);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 4px solid var(--pink-color);
+        }
+
+        /* Password Strength Indicator */
+        .password-strength {
+            height: 5px;
+            border-radius: 5px;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak {
+            background: #dc3545;
+            width: 33%;
+        }
+
+        .strength-medium {
+            background: #ffc107;
+            width: 66%;
+        }
+
+        .strength-strong {
+            background: #28a745;
+            width: 100%;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section { padding-top: 120px; }
+            .hero-img { margin-top: 30px; }
+            .stats { flex-direction: column; gap: 20px; }
+            .product-actions { flex-direction: column; }
+            .contact-item { flex-direction: column; text-align: center; }
+            .contact-item i { margin-bottom: 10px; }
+            .section-title { font-size: 2rem; }
+            .hero-section h1 { font-size: 2rem; }
+        }
+
+        @media (max-width: 576px) {
+            .hero-buttons { display: flex; flex-direction: column; gap: 10px; }
+            .hero-buttons .btn { width: 100%; margin-right: 0; }
+            .search-container { width: 95%; }
+            .product-actions .btn { font-size: 0.8rem; padding: 6px 12px; }
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--pink-color); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--dark-pink); }
+    </style>
+</head>
+<body>
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                <i class="fas fa-paw me-2"></i>Yaya's Woolfies
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="toggleSearch()"><i class="fas fa-search"></i></a>
+                    </li>
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="#" onclick="toggleCart()">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-pink" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="loginNavItem">
+                        <a class="btn btn-pink btn-sm ms-2" href="#" onclick="showLogin()">Login</a>
+                    </li>
+                    <li class="nav-item" id="userNavItem" style="display: none;">
+                        <div class="dropdown">
+                            <a class="btn btn-pink btn-sm ms-2 dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user me-1"></i><span id="userDisplay">User</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" onclick="showDashboard()"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="showProfile()"><i class="fas fa-user-circle me-2"></i>My Profile</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="showOrders()"><i class="fas fa-shopping-bag me-2"></i>My Orders</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div id="searchOverlay" class="search-overlay">
+        <div class="container">
+            <div class="search-container">
+                <button class="search-close" onclick="toggleSearch()">&times;</button>
+                <input type="text" class="search-input" placeholder="Search products, services..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="cartItems">
+                    <p class="text-muted">Your cart is empty</p>
+                </div>
+                <div class="modal-footer">
+                    <div class="me-auto">
+                        <h6>Total: <span id="cartTotal">$0.00</span></h6>
+                    </div>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-pink" onclick="checkout()">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-pink w-100">Login</button>
+                    </form>
+                    <p class="mt-3 text-center">
+                        New user? <a href="#" onclick="showRegister()">Register here</a>
+                    </p>
+                    <div class="alert alert-info mt-3">
+                        <strong>Demo Accounts:</strong><br>
+                        Admin: admin@yayaswoolfies.com<br>
+                        User: user@example.com<br>
+                        Password: Any 6+ characters
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Register</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="registerName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="registerName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="registerEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="registerPassword" required>
+                            <div class="password-strength" id="passwordStrength"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-pink w-100">Register</button>
+                    </form>
+                    <p class="mt-3 text-center">
+                        Already have account? <a href="#" onclick="showLogin()">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard Modal -->
+    <div class="modal fade" id="dashboardModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">User Dashboard</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <i class="fas fa-shopping-bag"></i>
+                                <h6>Orders</h6>
+                                <span id="orderCount">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-heart"></i>
+                                <h6>Wishlist</h6>
+                                <span id="wishlistCount">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-calendar-check"></i>
+                                <h6>Appointments</h6>
+                                <span id="appointmentCount">0</span>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="activity-section">
+                                <h5 class="mb-3">Recent Activity</h5>
+                                <div class="activity-list" id="recentActivity">
+                                    <p class="text-muted">No recent activity</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 text-white fw-bold mb-4">Premium Pet Care for Your Beloved Companions</h1>
+                    <p class="text-white mb-4">Professional grooming, adoption services, quality products, and comprehensive pet healthcare - all in one place.</p>
+                    <div class="hero-buttons">
+                        <a href="#services" class="btn btn-light btn-lg me-3">Our Services</a>
+                        <a href="#shop" class="btn btn-outline-light btn-lg">Shop Now</a>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-white mb-0"><i class="fas fa-check-circle me-2"></i>Professional Pet Grooming</p>
+                        <p class="text-white mb-0"><i class="fas fa-check-circle me-2"></i>Pet Adoption Services</p>
+                        <p class="text-white mb-0"><i class="fas fa-check-circle me-2"></i>Quality Pet Products</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/c3d85e16-ed6b-4c6f-916e-b2ff0ca10a9b.jpg" alt="Happy Pet" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Our Premium Services</h2>
+                <p class="section-subtitle">Comprehensive pet care solutions for your furry family members</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card" onclick="bookService('Dog Grooming')">
+                        <div class="service-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h4>Dog Grooming</h4>
+                        <p>Professional grooming services including bathing, haircuts, nail trimming, and styling</p>
+                        <p class="mb-0"><strong>$45 - $120</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card" onclick="bookService('Pet Adoption')">
+                        <div class="service-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Pet Adoption</h4>
+                        <p>Find your perfect companion through our adoption program with pre-screened pets</p>
+                        <p class="mb-0"><strong>Starting at $50</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card" onclick="bookService('Pet Training')">
+                        <div class="service-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>Pet Training</h4>
+                        <p>Professional training programs for obedience, behavior modification, and tricks</p>
+                        <p class="mb-0"><strong>$60 - $150</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card" onclick="bookService('Pet Boarding')">
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>Pet Boarding</h4>
+                        <p>Safe and comfortable boarding facilities with 24/7 supervision</p>
+                        <p class="mb-0"><strong>$50 - $100/night</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card" onclick="bookService('Veterinary Care')">
+                        <div class="service-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h4>Veterinary Care</h4>
+                        <p>Complete health check-ups, vaccinations, and medical treatments</p>
+                        <p class="mb-0"><strong>Starting at $50</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card" onclick="bookService('Pet Walking')">
+                        <div class="service-icon">
+                            <i class="fas fa-walking"></i>
+                        </div>
+                        <h4>Pet Walking</h4>
+                        <p>Regular exercise and walking services for your pets' health and happiness</p>
+                        <p class="mb-0"><strong>$20 - $40/walk</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="shop-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Premium Pet Products</h2>
+                <p class="section-subtitle">High-quality products for your beloved pets</p>
+            </div>
+            <div class="shop-filters text-center">
+                <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+                <button class="filter-btn" onclick="filterProducts('food')">Food & Treats</button>
+                <button class="filter-btn" onclick="filterProducts('toys')">Toys</button>
+                <button class="filter-btn" onclick="filterProducts('accessories')">Accessories</button>
+            </div>
+            <div class="row g-4 mt-2" id="productsGrid">
+                <div class="col-md-6 col-lg-3 product-item" data-category="food">
+                    <div class="product-card">
+                        <div class="product-badges">
+                            <span class="badge bg-success">New</span>
+                        </div>
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/706b26a4-3c15-491c-9a0d-d884fc7e9abf.jpg" alt="Premium Dog Food" class="product-img">
+                        <div class="product-content">
+                            <h5>Premium Dog Food</h5>
+                            <p class="price">$24.99</p>
+                            <div class="product-actions">
+                                <button class="btn btn-pink" onclick="addToCart('Premium Dog Food', 24.99)">Add to Cart</button>
+                                <button class="btn btn-outline-pink" onclick="addToWishlist('Premium Dog Food')">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 product-item" data-category="toys">
+                    <div class="product-card">
+                        <div class="product-badges">
+                            <span class="badge bg-warning">Sale</span>
+                        </div>
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/c24ccaf0-ea77-4b23-b688-8fe7a3512cbe.jpg" alt="Interactive Toys" class="product-img">
+                        <div class="product-content">
+                            <h5>Interactive Toys</h5>
+                            <p class="price">
+                                <span class="old-price">$25.99</span>
+                                $15.99
+                            </p>
+                            <div class="product-actions">
+                                <button class="btn btn-pink" onclick="addToCart('Interactive Toys', 15.99)">Add to Cart</button>
+                                <button class="btn btn-outline-pink" onclick="addToWishlist('Interactive Toys')">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 product-item" data-category="accessories">
+                    <div class="product-card">
+                        <div class="product-badges">
+                            <span class="badge bg-danger">Limited</span>
+                        </div>
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/d4911113-1029-4466-aa70-21d88efa9c05.jpg" alt="Comfort Bed" class="product-img">
+                        <div class="product-content">
+                            <h5>Comfort Bed</h5>
+                            <p class="price">$39.99</p>
+                            <div class="product-actions">
+                                <button class="btn btn-pink" onclick="addToCart('Comfort Bed', 39.99)">Add to Cart</button>
+                                <button class="btn btn-outline-pink" onclick="addToWishlist('Comfort Bed')">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 product-item" data-category="accessories">
+                    <div class="product-card">
+                        <div class="product-badges">
+                            <span class="badge bg-info">Popular</span>
+                        </div>
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/d2453c4c-da8c-4d81-94b5-0e1e66b03852.jpg" alt="Fashion Accessories" class="product-img">
+                        <div class="product-content">
+                            <h5>Fashion Accessories</h5>
+                            <p class="price">$12.99</p>
+                            <div class="product-actions">
+                                <button class="btn btn-pink" onclick="addToCart('Fashion Accessories', 12.99)">Add to Cart</button>
+                                <button class="btn btn-outline-pink" onclick="addToWishlist('Fashion Accessories')">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 product-item" data-category="food">
+                    <div class="product-card">
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/13759cf8-c12f-4d43-aff1-75771d0f9dff.jpg" alt="Organic Pet Treats" class="product-img">
+                        <div class="product-content">
+                            <h5>Organic Pet Treats</h5>
+                            <p class="price">$8.99</p>
+                            <div class="product-actions">
+                                <button class="btn btn-pink" onclick="addToCart('Organic Pet Treats', 8.99)">Add to Cart</button>
+                                <button class="btn btn-outline-pink" onclick="addToWishlist('Organic Pet Treats')">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 product-item" data-category="toys">
+                    <div class="product-card">
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/c784fc07-689e-4fc3-9903-23f7949990eb.jpg" alt="Chew Toys Set" class="product-img">
+                        <div class="product-content">
+                            <h5>Chew Toys Set</h5>
+                            <p class="price">$22.99</p>
+                            <div class="product-actions">
+                                <button class="btn btn-pink" onclick="addToCart('Chew Toys Set', 22.99)">Add to Cart</button>
+                                <button class="btn btn-outline-pink" onclick="addToWishlist('Chew Toys Set')">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 product-item" data-category="accessories">
+                    <div class="product-card">
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/c7587067-a62c-4286-902e-36d95324afdc.jpg" alt="Leather Collar" class="product-img">
+                        <div class="product-content">
+                            <h5>Leather Collar</h5>
+                            <p class="price">$18.99</p>
+                            <div class="product-actions">
+                                <button class="btn btn-pink" onclick="addToCart('Leather Collar', 18.99)">Add to Cart</button>
+                                <button class="btn btn-outline-pink" onclick="addToWishlist('Leather Collar')">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 product-item" data-category="food">
+                    <div class="product-card">
+                        <div class="product-badges">
+                            <span class="badge bg-success">New</span>
+                        </div>
+                        <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/7a0c6c64-770d-49d4-8f02-14438fd2a161.jpg" alt="Premium Cat Food" class="product-img">
+                        <div class="product-content">
+                            <h5>Premium Cat Food</h5>
+                            <p class="price">$28.99</p>
+                            <div class="product-actions">
+                                <button class="btn btn-pink" onclick="addToCart('Premium Cat Food', 28.99)">Add to Cart</button>
+                                <button class="btn btn-outline-pink" onclick="addToWishlist('Premium Cat Food')">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <img src="https://pub-cdn.sider.ai/u/U0AWHWKO1E6/web-coder/68d455e26cd86d3975e52dac/resource/3e2dd25c-ce95-4be8-aa1d-acc8dc17b17d.jpg" alt="About Us" class="about-img">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="about-title">About Yaya's Woolfies</h2>
+                    <p class="about-text">
+                        Founded in 2024, Yaya's Woolfies is your trusted partner in premium pet care services. We started with a simple mission: to provide exceptional care for pets while giving their owners peace of mind.
+                    </p>
+                    <p class="about-text">
+                        Our team of dedicated professionals is committed to ensuring your furry friends receive the best possible care, from professional grooming to comprehensive health services. We understand that pets are family, and we treat them as such.
+                    </p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>500+</h3>
+                            <p>Happy Pets</p>
+                        </div>
+                        <div class="stat">
+                            <h3>50+</h3>
+                            <p>Adoptions</p>
+                        </div>
+                        <div class="stat">
+                            <h3>1000+</h3>
+                            <p>Products</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">What Our Customers Say</h2>
+                <p class="section-subtitle">Real reviews from happy pet parents</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <p>"The best pet grooming service in town! My dog always comes back looking amazing and happy."</p>
+                            <footer class="blockquote-footer mt-3">Sarah Johnson</footer>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <p>"Found my best friend through their adoption program. The staff was incredibly helpful throughout the process."</p>
+                            <footer class="blockquote-footer mt-3">Michael Chen</footer>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <p>"Great products and amazing customer service. My cats love the food I bought here!"</p>
+                            <footer class="blockquote-footer mt-3">Emily Davis</footer>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <h3>Get In Touch</h3>
+                    <p>We'd love to hear from you. Contact us for any questions about our services or products.</p>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h5>Address</h5>
+                            <p>123 Pet Street, Morbi, Gujarat 360001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h5>Phone</h5>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h5>Email</h5>
+                            <p>info@yayaswoolfies.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <form id="contactForm" class="contact-form">
+                        <h3>Send Us a Message</h3>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Your Email</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-pink">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section py-5 text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h3>Subscribe to Our Newsletter</h3>
+                    <p>Get the latest updates on pet care tips, new products, and special offers</p>
+                    <form id="newsletterForm" class="mt-4">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <input type="email" class="form-control form-control-lg" placeholder="Enter your email" required>
+                            </div>
+                            <div class="col-md-3">
+                                <button type="submit" class="btn btn-light btn-lg w-100">Subscribe</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Yaya's Woolfies</h5>
+                    <p>Your trusted partner in premium pet care services since 2024. We provide the best care for your furry family members.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#shop">Shop</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Pet Grooming</a></li>
+                        <li><a href="#">Pet Adoption</a></li>
+                        <li><a href="#">Veterinary Care</a></li>
+                        <li><a href="#">Pet Training</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>123 Pet Street, Morbi, Gujarat 360001</p>
+                    <p><i class="fas fa-phone me-2"></i>+91 98765 43210</p>
+                    <p><i class="fas fa-envelope me-2"></i>info@yayaswoolfies.com</p>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="text-center">
+                <p>&copy; 2024 Yaya's Woolfies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize app
+        let currentUser = null;
+        let cart = [];
+        let wishlist = [];
+        let orders = [];
+        let appointments = [];
+
+        // Load data from localStorage on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            updateCartCount();
+            updateUserUI();
+            initAnimations();
+        });
+
+        // Load user data from localStorage
+        function loadUserData() {
+            const savedUser = localStorage.getItem('currentUser');
+            const savedCart = localStorage.getItem('cart');
+            const savedWishlist = localStorage.getItem('wishlist');
+            const savedOrders = localStorage.getItem('orders');
+            const savedAppointments = localStorage.getItem('appointments');
+            
+            if (savedUser) currentUser = JSON.parse(savedUser);
+            if (savedCart) cart = JSON.parse(savedCart);
+            if (savedWishlist) wishlist = JSON.parse(savedWishlist);
+            if (savedOrders) orders = JSON.parse(savedOrders);
+            if (savedAppointments) appointments = JSON.parse(savedAppointments);
+        }
+
+        // Save data to localStorage
+        function saveUserData() {
+            if (currentUser) localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('cart', JSON.stringify(cart));
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            localStorage.setItem('orders', JSON.stringify(orders));
+            localStorage.setItem('appointments', JSON.stringify(appointments));
+        }
+
+        // Toast notification system
+        function showToast(message, type = 'info', duration = 3000) {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = {
+                success: 'fas fa-check-circle',
+                error: 'fas fa-exclamation-circle',
+                warning: 'fas fa-exclamation-triangle',
+                info: 'fas fa-info-circle'
+            }[type];
+            
+            toast.innerHTML = `
+                <i class="${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideInRight 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+
+        // Show login modal
+        function showLogin() {
+            const modal = new bootstrap.Modal(document.getElementById('loginModal'));
+            modal.show();
+        }
+
+        // Show register modal
+        function showRegister() {
+            const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+            if (loginModal) loginModal.hide();
+            
+            const registerModal = new bootstrap.Modal(document.getElementById('registerModal'));
+            registerModal.show();
+        }
+
+        // Handle login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Demo accounts for testing
+            const demoAccounts = [
+                { email: 'admin@yayaswoolfies.com', name: 'Admin User', role: 'admin' },
+                { email: 'user@example.com', name: 'John Doe', role: 'user' },
+                { email: 'test@test.com', name: 'Test User', role: 'user' }
+            ];
+            
+            const account = demoAccounts.find(acc => acc.email === email);
+            
+            if (account && password.length >= 6) {
+                currentUser = {
+                    email: account.email,
+                    name: account.name,
+                    role: account.role,
+                    loginTime: new Date().toISOString()
+                };
+                
+                saveUserData();
+                updateUserUI();
+                showToast(`Welcome back, ${account.name}!`, 'success');
+                
+                const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                modal.hide();
+                
+                // Update dashboard stats
+                updateDashboardStats();
+                
+            } else if (password.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+            } else {
+                showToast('Invalid email or password', 'error');
+            }
+        });
+
+        // Handle registration
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            currentUser = {
+                email: email,
+                name: name,
+                role: 'user',
+                loginTime: new Date().toISOString()
+            };
+            
+            saveUserData();
+            updateUserUI();
+            showToast(`Welcome to Yaya's Woolfies, ${name}!`, 'success');
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+            modal.hide();
+            
+            // Clear form
+            document.getElementById('registerForm').reset();
+        });
+
+        // Update user UI
+        function updateUserUI() {
+            const loginItem = document.getElementById('loginNavItem');
+            const userItem = document.getElementById('userNavItem');
+            const userDisplay = document.getElementById('userDisplay');
+            
+            if (currentUser) {
+                loginItem.style.display = 'none';
+                userItem.style.display = 'block';
+                userDisplay.textContent = currentUser.name;
+            } else {
+                loginItem.style.display = 'block';
+                userItem.style.display = 'none';
+            }
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            saveUserData();
+            updateUserUI();
+            showToast('You have been logged out', 'info');
+            
+            // Clear dashboard
+            document.getElementById('orderCount').textContent = '0';
+            document.getElementById('wishlistCount').textContent = '0';
+            document.getElementById('appointmentCount').textContent = '0';
+            document.getElementById('recentActivity').innerHTML = '<p class="text-muted">No recent activity</p>';
+        }
+
+        // Password strength checker
+        document.getElementById('registerPassword').addEventListener('input', function(e) {
+            const password = e.target.value;
+            const strengthElement = document.getElementById('passwordStrength');
+            
+            if (password.length === 0) {
+                strengthElement.className = 'password-strength';
+                strengthElement.style.width = '0';
+                return;
+            }
+            
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+            
+            if (strength <= 2) {
+                strengthElement.className = 'password-strength strength-weak';
+                strengthElement.textContent = 'Weak';
+                strengthElement.style.color = '#dc3545';
+            } else if (strength <= 4) {
+                strengthElement.className = 'password-strength strength-medium';
+                strengthElement.textContent = 'Medium';
+                strengthElement.style.color = '#ffc107';
+            } else {
+                strengthElement.className = 'password-strength strength-strong';
+                strengthElement.textContent = 'Strong';
+                strengthElement.style.color = '#28a745';
+            }
+        });
+
+        // Cart functionality
+        function addToCart(productName, price) {
+            if (!currentUser) {
+                showToast('Please login to add items to cart', 'warning');
+                showLogin();
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.name === productName);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    name: productName,
+                    price: price,
+                    quantity: 1,
+                    addedAt: new Date().toISOString()
+                });
+            }
+            
+            saveUserData();
+            updateCartCount();
+            showToast(`${productName} added to cart`, 'success');
+            
+            // Update activity
+            addActivity(`Added ${productName} to cart`);
+        }
+
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        function toggleCart() {
+            updateCartDisplay();
+            const modal = new bootstrap.Modal(document.getElementById('cartModal'));
+            modal.show();
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-muted">Your cart is empty</p>';
+                cartTotal.textContent = '$0.00';
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                html += `
+                    <div class="cart-item d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <h6>${item.name}</h6>
+                                <p class="mb-0 text-muted">$${item.price.toFixed(2)} x ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${index}, -1)">-</button>
+                                <span class="mx-2">${item.quantity}</span>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${index}, 1)">+</button>
+                            </div>
+                            <span class="me-3 fw-bold">$${itemTotal.toFixed(2)}</span>
+                            <button class="btn btn-sm btn-danger" onclick="removeFromCart(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = html;
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                removeFromCart(index);
+            } else {
+                saveUserData();
+                updateCartCount();
+                updateCartDisplay();
+            }
+        }
+
+        function removeFromCart(index) {
+            const item = cart[index];
+            cart.splice(index, 1);
+            saveUserData();
+            updateCartCount();
+            updateCartDisplay();
+            showToast(`${item.name} removed from cart`, 'info');
+            
+            addActivity(`Removed ${item.name} from cart`);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty', 'warning');
+                return;
+            }
+            
+            const order = {
+                id: Date.now(),
+                items: [...cart],
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                orderDate: new Date().toISOString(),
+                status: 'processing'
+            };
+            
+            orders.push(order);
+            cart = [];
+            
+            saveUserData();
+            updateCartCount();
+            updateCartDisplay();
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('cartModal'));
+            modal.hide();
+            
+            showToast('Order placed successfully! Order ID: ' + order.id, 'success');
+            
+            addActivity(`Placed order #${order.id}`);
+            updateDashboardStats();
+        }
+
+        // Wishlist functionality
+        function addToWishlist(productName) {
+            if (!currentUser) {
+                showToast('Please login to add items to wishlist', 'warning');
+                showLogin();
+                return;
+            }
+            
+            if (!wishlist.includes(productName)) {
+                wishlist.push(productName);
+                saveUserData();
+                showToast(`${productName} added to wishlist`, 'success');
+                addActivity(`Added ${productName} to wishlist`);
+                updateDashboardStats();
+            } else {
+                showToast('Item already in wishlist', 'info');
+            }
+        }
+
+        // Service booking
+        function bookService(serviceName) {
+            if (!currentUser) {
+                showToast('Please login to book services', 'warning');
+                showLogin();
+                return;
+            }
+            
+            const appointment = {
+                id: Date.now(),
+                service: serviceName,
+                date: new Date().toISOString(),
+                status: 'confirmed'
+            };
+            
+            appointments.push(appointment);
+            saveUserData();
+            
+            showToast(`${serviceName} booked successfully!`, 'success');
+            addActivity(`Booked ${serviceName}`);
+            updateDashboardStats();
+        }
+
+        // Dashboard functions
+        function showDashboard() {
+            updateDashboardStats();
+            const modal = new bootstrap.Modal(document.getElementById('dashboardModal'));
+            modal.show();
+        }
+
+        function updateDashboardStats() {
+            document.getElementById('orderCount').textContent = orders.length;
+            document.getElementById('wishlistCount').textContent = wishlist.length;
+            document.getElementById('appointmentCount').textContent = appointments.length;
+            
+            const recentActivity = document.getElementById('recentActivity');
+            
+            if (currentUser) {
+                const activities = getRecentActivities();
+                if (activities.length > 0) {
+                    recentActivity.innerHTML = activities.map(activity => `
+                        <div class="activity-item">
+                            <small class="text-muted">${new Date(activity.timestamp).toLocaleString()}</small>
+                            <p class="mb-0">${activity.description}</p>
+                        </div>
+                    `).join('');
+                } else {
+                    recentActivity.innerHTML = '<p class="text-muted">No recent activity</p>';
+                }
+            }
+        }
+
+        function addActivity(description) {
+            if (!currentUser) return;
+            
+            const activity = {
+                description: description,
+                timestamp: new Date().toISOString(),
+                user: currentUser.email
+            };
+            
+            let activities = JSON.parse(localStorage.getItem('activities') || '[]');
+            activities.unshift(activity);
+            activities = activities.slice(0, 10); // Keep only last 10 activities
+            
+            localStorage.setItem('activities', JSON.stringify(activities));
+        }
+
+        function getRecentActivities() {
+            if (!currentUser) return [];
+            
+            const activities = JSON.parse(localStorage.getItem('activities') || '[]');
+            return activities.filter(activity => activity.user === currentUser.email);
+        }
+
+        function showProfile() {
+            if (!currentUser) {
+                showToast('Please login to view profile', 'warning');
+                return;
+            }
+            
+            const profileInfo = `
+                <strong>Name:</strong> ${currentUser.name}<br>
+                <strong>Email:</strong> ${currentUser.email}<br>
+                <strong>Role:</strong> ${currentUser.role}<br>
+                <strong>Member since:</strong> ${new Date(currentUser.loginTime).toLocaleDateString()}
+            `;
+            
+            showToast(`Profile: ${profileInfo}`, 'info', 5000);
+        }
+
+        function showOrders() {
+            if (!currentUser) {
+                showToast('Please login to view orders', 'warning');
+                return;
+            }
+            
+            if (orders.length === 0) {
+                showToast('No orders found', 'info');
+                return;
+            }
+            
+            const orderList = orders.map(order => 
+                `Order #${order.id} - $${order.total.toFixed(2)} - ${order.status}`
+            ).join('<br>');
+            
+            showToast(`Orders:<br>${orderList}`, 'info', 8000);
+        }
+
+        // Search functionality
+        function toggleSearch() {
+            const overlay = document.getElementById('searchOverlay');
+            overlay.style.display = overlay.style.display === 'none' ? 'flex' : 'none';
+            
+            if (overlay.style.display === 'flex') {
+                document.getElementById('searchInput').focus();
+                document.getElementById('searchInput').addEventListener('input', performSearch);
+            }
+        }
+
+        function performSearch(e) {
+            const query = e.target.value.toLowerCase();
+            const resultsContainer = document.getElementById('searchResults');
+            
+            if (query.length < 2) {
+                resultsContainer.innerHTML = '';
+                return;
+            }
+            
+            const products = [
+                { name: 'Premium Dog Food', category: 'food', price: 24.99 },
+                { name: 'Interactive Toys', category: 'toys', price: 15.99 },
+                { name: 'Comfort Bed', category: 'accessories', price: 39.99 },
+                { name: 'Fashion Accessories', category: 'accessories', price: 12.99 },
+                { name: 'Organic Pet Treats', category: 'food', price: 8.99 },
+                { name: 'Chew Toys Set', category: 'toys', price: 22.99 },
+                { name: 'Leather Collar', category: 'accessories', price: 18.99 },
+                { name: 'Premium Cat Food', category: 'food', price: 28.99 }
+            ];
+            
+            const services = [
+                'Dog Grooming', 'Dog Adoption', 'Pet Training', 'Pet Boarding', 'Veterinary Care', 'Pet Walking'
+            ];
+            
+            const matchedProducts = products.filter(p => 
+                p.name.toLowerCase().includes(query) || p.category.includes(query)
+            );
+            
+            const matchedServices = services.filter(s => 
+                s.toLowerCase().includes(query)
+            );
+            
+            let html = '';
+            
+            if (matchedProducts.length > 0) {
+                html += '<h6 class="text-white mb-3">Products</h6>';
+                matchedProducts.forEach(product => {
+                    html += `
+                        <div class="search-result-item" onclick="addToCart('${product.name}', ${product.price}); toggleSearch();">
+                            <strong>${product.name}</strong> - $${product.price.toFixed(2)}
+                        </div>
+                    `;
+                });
+            }
+            
+            if (matchedServices.length > 0) {
+                html += '<h6 class="text-white mb-3 mt-4">Services</h6>';
+                matchedServices.forEach(service => {
+                    html += `
+                        <div class="search-result-item" onclick="bookService('${service}'); toggleSearch();">
+                            <strong>${service}</strong>
+                        </div>
+                    `;
+                });
+            }
+            
+            if (html === '') {
+                html = '<p class="text-white">No results found</p>';
+            }
+            
+            resultsContainer.innerHTML = html;
+        }
+
+        // Product filtering
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-item');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'block';
+                    product.style.animation = 'fadeInUp 0.5s ease';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+            
+            showToast(`Showing ${category === 'all' ? 'all' : category} products`, 'info');
+        }
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Message sent successfully! We will get back to you soon.', 'success');
+            this.reset();
+        });
+
+        // Newsletter form
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Successfully subscribed to newsletter!', 'success');
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Initialize animations
+        function initAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            document.querySelectorAll('.service-card, .product-card, .about-content').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + K for search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                toggleSearch();
+            }
+            
+            // Escape to close search
+            if (e.key === 'Escape') {
+                const overlay = document.getElementById('searchOverlay');
+                if (overlay.style.display === 'flex') {
+                    toggleSearch();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
